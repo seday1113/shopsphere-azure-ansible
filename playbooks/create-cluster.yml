@@ -1,0 +1,11 @@
+---
+- name: Provision ShopSphere Kind Kubernetes Cluster
+  hosts: kind_servers
+  become: false
+  gather_facts: true
+
+  tasks:
+    - name: Execute Kind cluster provisioning tasks
+      ansible.builtin.import_role:
+        name: kind
+        tasks_from: cluster.yml

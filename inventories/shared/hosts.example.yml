@@ -1,0 +1,9 @@
+---
+all:
+  children:
+    kind_servers:
+      hosts:
+        shopsphere-kind-server:
+          ansible_host: "YOUR_KIND_VM_PUBLIC_IP"
+          ansible_user: azureuser
+          ansible_ssh_private_key_file: ~/.ssh/shopsphere-kind

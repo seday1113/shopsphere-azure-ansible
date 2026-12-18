@@ -1,0 +1,8 @@
+---
+kubectl_version: "v1.35.8"
+
+kubectl_download_url: "https://dl.k8s.io/release/{{ kubectl_version }}/bin/linux/amd64/kubectl"
+
+kubectl_binary_checksum: "sha256:874d5e72dbb819f43cff16bcd1e4f8bac5b7f2361fe1e55049b0a6c676fb0cbf"
+
+kubectl_binary_path: "/usr/local/bin/kubectl"

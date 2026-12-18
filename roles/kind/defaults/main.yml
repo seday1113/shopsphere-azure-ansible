@@ -1,0 +1,24 @@
+---
+kind_version: "v0.33.0"
+
+kind_download_url: "https://github.com/kubernetes-sigs/kind/releases/download/{{ kind_version }}/kind-linux-amd64"
+
+kind_binary_checksum: "sha256:aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d"
+
+kind_binary_path: "/usr/local/bin/kind"
+
+kind_cluster_name: "shopsphere"
+
+kind_node_image: "kindest/node:v1.35.8@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0"
+
+kind_control_plane_count: 1
+
+kind_worker_count: 3
+
+kind_cluster_config_path: "/home/{{ ansible_user }}/kind-config.yaml"
+
+kind_cluster_wait: "10m"
+
+kind_api_server_address: "127.0.0.1"
+
+kind_api_server_port: 6443

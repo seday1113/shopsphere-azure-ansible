@@ -1,0 +1,12 @@
+---
+- name: Configure ShopSphere Azure Kind Server
+  hosts: kind_servers
+  become: true
+  gather_facts: true
+
+  roles:
+    - common
+    - docker
+    - kind
+    - kubectl
+    - helm

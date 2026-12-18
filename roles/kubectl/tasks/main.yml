@@ -1,0 +1,28 @@
+---
+- name: Download and install verified kubectl binary
+  ansible.builtin.get_url:
+    url: "{{ kubectl_download_url }}"
+    dest: "{{ kubectl_binary_path }}"
+    checksum: "{{ kubectl_binary_checksum }}"
+    owner: root
+    group: root
+    mode: '0755'
+    force: false
+  become: true
+
+- name: Verify installed kubectl client version
+  ansible.builtin.command:
+    cmd: "{{ kubectl_binary_path }} version --client --output=json"
+  register: kubectl_version_result
+  changed_when: false
+
+- name: Validate expected kubectl version
+  ansible.builtin.assert:
+    that:
+      - "(kubectl_version_result.stdout | from_json).clientVersion.gitVersion == kubectl_version"
+    success_msg: "Approved kubectl version installed successfully"
+    fail_msg: "Installed kubectl version does not match the configured version"
+
+- name: Display installed kubectl version
+  ansible.builtin.debug:
+    msg: "{{ (kubectl_version_result.stdout | from_json).clientVersion.gitVersion }}"

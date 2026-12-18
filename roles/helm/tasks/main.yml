@@ -1,0 +1,53 @@
+---
+- name: Create Helm download directory
+  ansible.builtin.file:
+    path: "{{ helm_download_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  become: true
+
+- name: Download verified Helm archive
+  ansible.builtin.get_url:
+    url: "{{ helm_download_url }}"
+    dest: "{{ helm_archive_path }}"
+    checksum: "{{ helm_archive_checksum }}"
+    mode: '0644'
+    force: false
+  become: true
+
+- name: Extract Helm archive
+  ansible.builtin.unarchive:
+    src: "{{ helm_archive_path }}"
+    dest: "{{ helm_download_dir }}"
+    remote_src: true
+    creates: "{{ helm_download_dir }}/linux-amd64/helm"
+  become: true
+
+- name: Install Helm executable
+  ansible.builtin.copy:
+    src: "{{ helm_download_dir }}/linux-amd64/helm"
+    dest: "{{ helm_binary_path }}"
+    remote_src: true
+    owner: root
+    group: root
+    mode: '0755'
+  become: true
+
+- name: Verify installed Helm version
+  ansible.builtin.command:
+    cmd: "{{ helm_binary_path }} version --short"
+  register: helm_version_result
+  changed_when: false
+
+- name: Validate expected Helm version
+  ansible.builtin.assert:
+    that:
+      - "helm_version_result.stdout.split('+')[0] == helm_version"
+    success_msg: "Approved Helm version installed successfully"
+    fail_msg: "Installed Helm version does not match the configured version"
+
+- name: Display installed Helm version
+  ansible.builtin.debug:
+    msg: "{{ helm_version_result.stdout }}"

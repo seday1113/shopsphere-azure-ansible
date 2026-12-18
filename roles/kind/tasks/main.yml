@@ -1,0 +1,28 @@
+---
+- name: Download and install verified Kind binary
+  ansible.builtin.get_url:
+    url: "{{ kind_download_url }}"
+    dest: "{{ kind_binary_path }}"
+    checksum: "{{ kind_binary_checksum }}"
+    owner: root
+    group: root
+    mode: '0755'
+    force: false
+  become: true
+
+- name: Verify installed Kind version
+  ansible.builtin.command:
+    cmd: "{{ kind_binary_path }} version"
+  register: kind_version_result
+  changed_when: false
+
+- name: Validate expected Kind version
+  ansible.builtin.assert:
+    that:
+      - "kind_version in kind_version_result.stdout"
+    success_msg: "Approved Kind version installed successfully"
+    fail_msg: "Installed Kind version does not match the configured version"
+
+- name: Display installed Kind version
+  ansible.builtin.debug:
+    msg: "{{ kind_version_result.stdout }}"

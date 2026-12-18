@@ -1,0 +1,37 @@
+# Local inventory files
+inventories/*/hosts.yml
+inventories/*/hosts.ini
+
+# Ansible Vault passwords
+.vault_pass
+.vault_password
+vault-password.txt
+vault-password.yml
+
+# Local secrets
+secrets.yml
+secrets.yaml
+.env
+.env.*
+
+# SSH private keys
+*.pem
+*.key
+id_rsa
+id_ed25519
+shopsphere-kind
+
+# Ansible temporary and retry files
+*.retry
+.ansible/
+*.log
+
+# Python temporary files
+__pycache__/
+*.pyc
+.venv/
+
+# Editor files
+.vscode/
+.idea/
+*.swp
