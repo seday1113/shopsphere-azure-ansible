@@ -1,0 +1,15 @@
+---
+argocd_helm_repo_name: argo
+argocd_helm_repo_url: https://argoproj.github.io/argo-helm
+
+argocd_chart_name: argo/argo-cd
+argocd_chart_version: "10.20.12"
+
+argocd_release_name: argocd
+argocd_namespace: argocd
+argocd_kube_context: kind-shopsphere
+
+argocd_helm_timeout: "15m"
+
+argocd_server_service_type: ClusterIP
+argocd_redis_ha_enabled: false

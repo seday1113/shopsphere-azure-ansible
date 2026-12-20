@@ -1,0 +1,10 @@
+---
+- name: Install Argo CD on ShopSphere Kubernetes Cluster
+  hosts: kind_servers
+  become: false
+  gather_facts: true
+
+  tasks:
+    - name: Execute Argo CD installation role
+      ansible.builtin.import_role:
+        name: argocd

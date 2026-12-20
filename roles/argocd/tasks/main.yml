@@ -1,0 +1,73 @@
+---
+- name: Verify Kubernetes cluster connectivity
+  ansible.builtin.command:
+    argv:
+      - kubectl
+      - --context
+      - "{{ argocd_kube_context }}"
+      - get
+      - nodes
+  changed_when: false
+
+- name: Configure official Argo Helm repository
+  ansible.builtin.command:
+    argv:
+      - helm
+      - repo
+      - add
+      - "{{ argocd_helm_repo_name }}"
+      - "{{ argocd_helm_repo_url }}"
+  register: argocd_repo_result
+  changed_when: "'has been added' in argocd_repo_result.stdout"
+
+- name: Update Argo Helm repository
+  ansible.builtin.command:
+    argv:
+      - helm
+      - repo
+      - update
+      - "{{ argocd_helm_repo_name }}"
+  changed_when: false
+
+- name: Install or upgrade Argo CD
+  ansible.builtin.command:
+    argv:
+      - helm
+      - upgrade
+      - --install
+      - "{{ argocd_release_name }}"
+      - "{{ argocd_chart_name }}"
+      - --version
+      - "{{ argocd_chart_version }}"
+      - --namespace
+      - "{{ argocd_namespace }}"
+      - --create-namespace
+      - --kube-context
+      - "{{ argocd_kube_context }}"
+      - --set
+      - "server.service.type={{ argocd_server_service_type }}"
+      - --set
+      - "redis-ha.enabled={{ argocd_redis_ha_enabled | lower }}"
+      - --wait
+      - --atomic
+      - --timeout
+      - "{{ argocd_helm_timeout }}"
+
+- name: Verify Argo CD workloads
+  ansible.builtin.command:
+    argv:
+      - kubectl
+      - --context
+      - "{{ argocd_kube_context }}"
+      - get
+      - pods
+      - --namespace
+      - "{{ argocd_namespace }}"
+      - -o
+      - wide
+  register: argocd_pods
+  changed_when: false
+
+- name: Display Argo CD workload status
+  ansible.builtin.debug:
+    var: argocd_pods.stdout_lines
