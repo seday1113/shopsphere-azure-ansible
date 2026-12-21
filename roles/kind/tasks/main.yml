@@ -26,3 +26,23 @@
 - name: Display installed Kind version
   ansible.builtin.debug:
     msg: "{{ kind_version_result.stdout }}"
+
+- name: Persist inotify instance limit for Kind workloads
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/99-shopsphere-kind.conf
+    content: |
+      fs.inotify.max_user_instances = 1024
+    owner: root
+    group: root
+    mode: '0644'
+  become: true
+  tags:
+    - kind_sysctl
+
+- name: Apply persistent Kind kernel configuration
+  ansible.builtin.command:
+    cmd: sysctl -p /etc/sysctl.d/99-shopsphere-kind.conf
+  become: true
+  changed_when: false
+  tags:
+    - kind_sysctl
