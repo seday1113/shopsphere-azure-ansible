@@ -13,3 +13,6 @@ argocd_helm_timeout: "15m"
 
 argocd_server_service_type: ClusterIP
 argocd_redis_ha_enabled: false
+
+argocd_server_insecure: true
+argocd_external_url: "https://argocd.edayinternational.com"

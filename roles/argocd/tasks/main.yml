@@ -48,6 +48,10 @@
       - "server.service.type={{ argocd_server_service_type }}"
       - --set
       - "redis-ha.enabled={{ argocd_redis_ha_enabled | lower }}"
+      - --set
+      - "configs.params.server\\.insecure={{ argocd_server_insecure | lower }}"
+      - --set
+      - "configs.cm.url={{ argocd_external_url }}"
       - --wait
       - --atomic
       - --timeout
